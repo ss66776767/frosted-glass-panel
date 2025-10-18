@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://hbwoq5euje8p"]
+
+[ext_resource type="Shader" uid="uid://g0aq2td8vpc4" path="res://resource/shader/frosted_glass_bg.gdshader" id="1_vvm3m"]
+[ext_resource type="Script" uid="uid://dbiys6dd3dm3e" path="res://scene/ui/frosted_glass_panel.gd" id="2_tcibx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7xdtp"]
+shader = ExtResource("1_vvm3m")
+shader_parameter/amount = 3.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcibx"]
+draw_center = false
+shadow_color = Color(0.54901963, 0.54901963, 0.54901963, 0.078431375)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nqanc"]
+bg_color = Color(0.8901961, 0.9137255, 0.8862745, 0.4)
+
+[node name="FrostedGlassPanel" type="Panel"]
+material = SubResource("ShaderMaterial_7xdtp")
+custom_minimum_size = Vector2(400, 300)
+script = ExtResource("2_tcibx")
+
+[node name="ShadowPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tcibx")
+
+[node name="ForegroundColorPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nqanc")
